@@ -1,0 +1,9 @@
+# Makesystem configuration
+MakeConfiguration:
+  - Name: Build
+    Type: app
+    Targets:
+      - s7
+      - llvm
+    StCompiler:
+      Debug: true # remove if you do not want to allow debugging of your code

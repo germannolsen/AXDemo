@@ -1,0 +1,175 @@
+{
+  "Version": 2,
+  "IoAddresses": [
+    {
+      "Ref": "Device_1/PLC_1",
+      "HardwareIdentifier": 48,
+      "Submodules": [
+        {
+          "Name": "DI 14/DQ 10_1",
+          "HardwareIdentifier": 264,
+          "Inputs": {
+            "StartAddress": "0.0",
+            "EndAddress": "1.7",
+            "Length": 16,
+            "Source": "AutoAssigned",
+            "SignalLayout": [
+              {
+                "Name": "Channel_00DI",
+                "Offset": 0,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_01DI",
+                "Offset": 1,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_02DI",
+                "Offset": 2,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_03DI",
+                "Offset": 3,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_04DI",
+                "Offset": 4,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_05DI",
+                "Offset": 5,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_06DI",
+                "Offset": 6,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_07DI",
+                "Offset": 7,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_08DI",
+                "Offset": 8,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_09DI",
+                "Offset": 9,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_10DI",
+                "Offset": 10,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_11DI",
+                "Offset": 11,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_12DI",
+                "Offset": 12,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_13DI",
+                "Offset": 13,
+                "Length": 1,
+                "DataType": "Boolean"
+              }
+            ]
+          },
+          "Outputs": {
+            "StartAddress": "0.0",
+            "EndAddress": "1.7",
+            "Length": 16,
+            "Source": "AutoAssigned",
+            "SignalLayout": [
+              {
+                "Name": "Channel_00DO",
+                "Offset": 0,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_01DO",
+                "Offset": 1,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_02DO",
+                "Offset": 2,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_03DO",
+                "Offset": 3,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_04DO",
+                "Offset": 4,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_05DO",
+                "Offset": 5,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_06DO",
+                "Offset": 6,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_07DO",
+                "Offset": 7,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_08DO",
+                "Offset": 8,
+                "Length": 1,
+                "DataType": "Boolean"
+              },
+              {
+                "Name": "Channel_09DO",
+                "Offset": 9,
+                "Length": 1,
+                "DataType": "Boolean"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

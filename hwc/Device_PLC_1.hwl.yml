@@ -1,0 +1,10 @@
+## Hardware configuration: SIMATIC S7-1200 G2, CPU 1214C DC/DC/DC (6ES7 214-1AH50-0XB0, FW V4.1)
+## The template 'MyPlc_Template' was generated with 'apax generate_PLC_template'.
+Devices:
+    - Name: 'Device_1'
+      Modules:
+        - Apply: 'MyPlc_Template'
+          Arguments:
+            NAME: 'PLC_1'
+            IP_ADDRESS_X1: '192.168.1.52/24' # IP 192.168.1.52, subnet mask 255.255.255.0 (192.168.1.1 is the router!)
+            PROFINET_DEVICE_NAME_X1: 'plc_1'

@@ -1,0 +1,126 @@
+# General information
+name: "axdemo"
+version: 0.0.1
+type: app
+description: Simple set/reset of a digital output on an S7-1200 G2 (CPU 1214C DC/DC/DC, 6ES7214-1AH50-0XB0)
+
+# Catalog
+catalogs:
+  "@ax-as/s7-catalog": ^2610.1.0
+
+# Dependencies
+devDependencies:
+  "@ax-as/s7-sdk": ^2610.1.0
+  "@ax-as/s7-1200g2-hw": ^5.1.0
+  "@ax-as/s7-mon": ^2.0.117
+  "@ax-as/s7-mod": ^2.0.117
+  "@ax-as/dcp-utility": ^2.0.0
+
+# Project variables
+variables:
+  # Folder for the compiled HW artifacts.
+  HW_BIN_FOLDER: ./hwbin
+  # Folder for the compiled SW artifacts.
+  SW_BIN_FOLDER: "./out/Build/s7"
+
+  # IP address of the PLC (must match hwc/Device_PLC_1.hwl.yml and .vscode/launch.json).
+  IP_ADDRESS: "192.168.1.52"
+
+  # The name of the PLC as specified in the hardware configuration.
+  PLC_NAME: "PLC_1"
+
+  # Order number and firmware version of the PLC, used to generate the HW template.
+  PLC_ORDERNUMBER: "6ES7 214-1AH50-0XB0"
+  PLC_VERSION: "V4.1"
+
+  # Master password protecting the confidential configuration data on the PLC.
+  # Must contain upper + lower case letter, a number and a special character.
+  # DISCLAIMER: storing passwords in readable form is not recommended – prefer an environment variable.
+  MASTER_PW: "Siemens2026"
+
+    # Defining OPC-UA port for the certficate.
+  OPC_UA_PORT: "4840"
+
+    # Defining alternative dns for the certficate.
+  DNS: "myplc.example.com"
+
+  # PLC user (used by load/debug/monitor scripts).
+  USER_NAME: "admin"
+  USER_PASSWORD: "Siemens2026"
+
+  # TLS certificate files (see 'apax create_certificate').
+  TLS_CONNECT_CERTFILE: "certificate/reference_x509.crt"
+  TLS_IMPORT_CERTFILE: "certificate/containerWithPublicAndPrivateKeys_x509.p12"
+  CERT_PASSPHRASE: "Siemens2026"
+
+  # Review the Cybersecurity disclaimer: https://console.simatic-ax.siemens.io/about?tab=cybersecurity
+  # Once reviewed, set to "--accept-security-disclaimer".
+  ACCEPT_SECURITY_DISCLAIMER: "--accept-security-disclaimer"
+  AX_ACCEPT_SECURITY_DISCLAIMER: "--accept-security-disclaimer"
+
+# Apax scripts
+scripts:
+  # ---------- Hardware configuration ----------
+  # Generates the PLC template from PLC_ORDERNUMBER / PLC_VERSION (already done, re-run only to regenerate).
+  generate_PLC_template:
+    - hwc generate-template-file --order-number "$PLC_ORDERNUMBER" --version "$PLC_VERSION" --output "hwc/templates/MyPlc_Template.hwl.yml" --template-name "MyPlc_Template"
+  # Lists all devices supported by the installed hardware packages.
+  hw_supported_devices:
+    - hwc get-supported-devices
+  # Creates a self-signed TLS certificate for the PLC (needs openssl in PATH).
+  create_certificate:
+    - chmod +x certificate/createCertificateViaOpenSSL.sh
+    - certificate/createCertificateViaOpenSSL.sh --ip "$IP_ADDRESS" --uri "opc.tcp://$IP_ADDRESS:$OPC_UA_PORT" --pkcs12-password "$CERT_PASSPHRASE" --dns "$DNS"
+    #- bash certificate/createCertificate.sh "$IP_ADDRESS" "$PLC_NAME" "$CERT_PASSPHRASE"
+  # Security setup in the HW configuration (master password, certificate, user).
+  hwc_setup_secure_communication:
+    - hwc setup-secure-communication --input hwc --module-name "$PLC_NAME" --master-password "$MASTER_PW"
+  hwc_import_certificate:
+    - hwc import-certificate --input hwc --module-name "$PLC_NAME" --certificate "$TLS_IMPORT_CERTFILE" --passphrase "$CERT_PASSPHRASE" --purpose TLS
+  hwc_add_user:
+    - hwc manage-users --input hwc --module-name "$PLC_NAME" set-password --username "$USER_NAME" --password "$USER_PASSWORD"
+  # One-time security setup.
+  initial_plc_setup:
+    - apax create_certificate
+    - apax hwc_setup_secure_communication
+    - apax hwc_import_certificate
+    - apax hwc_add_user
+  # Compiles the hardware configuration.
+  hw_compile:
+    - hwc compile --input hwc --output "$HW_BIN_FOLDER"
+  # Loads the compiled hardware configuration onto the PLC.
+  hw_load:
+    - hwld load --input "$HW_BIN_FOLDER/$PLC_NAME" --target "$IP_ADDRESS" $ACCEPT_SECURITY_DISCLAIMER --certificate "$TLS_CONNECT_CERTFILE" --master-password "$MASTER_PW"
+
+  # ---------- Software ----------
+  # Loads the compiled software onto the PLC.
+  load:
+    - sld load --input "$SW_BIN_FOLDER" --target "$IP_ADDRESS" --restart $ACCEPT_SECURITY_DISCLAIMER --certificate "$TLS_CONNECT_CERTFILE" --username "$USER_NAME" --password "$USER_PASSWORD"
+  # Build + load the software.
+  dlplc:
+    - apax make
+    - apax load
+  # Complete download: HW + SW.
+  compile_and_load_all:
+    - apax hw_compile
+    - apax hw_load
+    - apax dlplc
+
+  # ---------- Online: operate the output ----------
+  # Set the output %Q0.0 (rising edge on the Set command).
+  output_set:
+    - mod --symbol cmdSet --value TRUE -t "$IP_ADDRESS" -C "$TLS_CONNECT_CERTFILE" --username "$USER_NAME" --password "$USER_PASSWORD"
+  # Reset/clear the output %Q0.0.
+  output_reset:
+    - mod --symbol cmdReset --value TRUE -t "$IP_ADDRESS" -C "$TLS_CONNECT_CERTFILE" --username "$USER_NAME" --password "$USER_PASSWORD"
+  # Watch the variables continuously.
+  monitor:
+    - mon --file online/watchlist.mon -t "$IP_ADDRESS" -C "$TLS_CONNECT_CERTFILE" --continuously --username "$USER_NAME" --password "$USER_PASSWORD"
+
+  # ---------- PLC operation ----------
+  plc_run:
+    - plc-info set-mode run -t "$IP_ADDRESS" -C "$TLS_CONNECT_CERTFILE" --username "$USER_NAME" --password "$USER_PASSWORD"
+  plc_stop:
+    - plc-info set-mode stop -t "$IP_ADDRESS" -C "$TLS_CONNECT_CERTFILE" --username "$USER_NAME" --password "$USER_PASSWORD"
+  plc_info:
+    - plc-info inspect -t "$IP_ADDRESS" -C "$TLS_CONNECT_CERTFILE" --username "$USER_NAME" --password "$USER_PASSWORD"

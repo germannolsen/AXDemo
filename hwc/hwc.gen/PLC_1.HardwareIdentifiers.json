@@ -1,0 +1,53 @@
+{
+  "Version": 2,
+  "HardwareIdentifiers": [
+    {
+      "Name": "Device_1",
+      "Value": 32
+    },
+    {
+      "Name": "Device_1~Rack_0",
+      "Value": 273
+    },
+    {
+      "Name": "Device_1~Rack_0~PLC_1",
+      "Value": 48
+    },
+    {
+      "Name": "Device_1~Rack_0~PLC_1~Card_reader_writer_1",
+      "Value": 51
+    },
+    {
+      "Name": "Device_1~Rack_0~PLC_1~DI 14/DQ 10_1",
+      "Value": 264
+    },
+    {
+      "Name": "Device_1~Rack_0~PLC_1~NFC_1",
+      "Value": 21
+    },
+    {
+      "Name": "Device_1~Rack_0~PLC_1~OPC UA_1",
+      "Value": 117
+    },
+    {
+      "Name": "Device_1~Rack_0~PLC_1~PROFINET_interface_1",
+      "Value": 64
+    },
+    {
+      "Name": "Device_1~Rack_0~PLC_1~PROFINET_interface_1~Port_1",
+      "Value": 65
+    },
+    {
+      "Name": "Device_1~Rack_0~PLC_1~PROFINET_interface_1~Port_2",
+      "Value": 66
+    },
+    {
+      "Name": "Device_1~Rack_0~PLC_1~~Common",
+      "Value": 50
+    },
+    {
+      "Name": "Device_1~Rack_0~PLC_1~~Exec",
+      "Value": 52
+    }
+  ]
+}
